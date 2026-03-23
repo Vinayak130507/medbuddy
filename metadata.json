@@ -1,0 +1,5 @@
+{
+  "name": "Family Health Hub",
+  "description": "A futuristic AI-powered medical diagnostic and wellness platform for families with 3D visualizations and predictive health analytics.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}

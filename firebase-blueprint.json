@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user profile in the system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user's unique ID." },
+        "name": { "type": "string", "description": "The user's full name." },
+        "email": { "type": "string", "description": "The user's email address." },
+        "familyId": { "type": "string", "description": "The unique family ID (FH-XXXXXXXX)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user was created." }
+      },
+      "required": ["uid", "name", "email", "familyId", "createdAt"]
+    },
+    "Invite": {
+      "title": "Invite",
+      "description": "An invitation to join a family.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "The invited user's email." },
+        "familyId": { "type": "string", "description": "The family ID to join." },
+        "status": { "type": "string", "enum": ["pending", "accepted"], "description": "The status of the invite." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the invite was created." }
+      },
+      "required": ["email", "familyId", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles."
+    },
+    "/invites/{inviteId}": {
+      "schema": "Invite",
+      "description": "Family invitations."
+    }
+  }
+}
